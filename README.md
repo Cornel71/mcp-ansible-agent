@@ -61,5 +61,5 @@ A minimal Python prototype that connects **Model Context Protocol (MCP v2)** and
 ## Known Limitations
 
 * **Small Local Models (3B):** Smaller models can produce malformed JSON or get stuck in tool-calling loops on multi-step requests. 
-* **Client:**The client includes guardrails (turn limits, schema parameter filtering, and context resets), but a `7B`+ model on a remote server is recommended for reliable results.
+* **Client:** The client includes guardrails (turn limits, schema parameter filtering, and context resets), but a `7B`+ model on a remote server is recommended for reliable results.
 * **Security:** While path traversal checks and manual confirmations for `dry_run=False` are implemented, do not expose this setup to critical environments or production servers.
