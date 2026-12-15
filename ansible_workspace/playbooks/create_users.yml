@@ -1,0 +1,16 @@
+---
+- name: Create users and append to groups
+  hosts: all
+  become: yes
+  tasks:
+    - name: Create user1
+      user:
+        name: user1
+        password: $6$rounds=5000$SOME_PASSWORD$SOME_SALT
+        groups: group1
+
+    - name: Create user2
+      user:
+        name: user2
+        password: $6$rounds=5000$SOME_PASSWORD$SOME_SALT
+        groups: group2

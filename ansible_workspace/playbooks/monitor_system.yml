@@ -1,0 +1,13 @@
+---
+- name: Monitor System Usage
+  hosts: localhost
+  tasks:
+    - name: Gather system information
+      shell: |
+        ps aux | wc -l
+        free -h
+        df -h
+      register: system_info
+    - name: Output system information
+      debug:
+        var: system_info.stdout_lines

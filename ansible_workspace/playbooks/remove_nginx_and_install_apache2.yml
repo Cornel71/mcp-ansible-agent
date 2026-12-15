@@ -1,0 +1,29 @@
+---
+- name: Remove Nginx and Install Apache2
+  hosts: all
+  become: yes
+  tasks:
+    - name: Remove Nginx
+      apt:
+        name: nginx
+        state: absent
+        purge: yes
+        autoremove: yes
+      notify: Restart Apache2
+
+    - name: Install Apache2
+      apt:
+        name: apache2
+        state: present
+
+    - name: Enable Apache2
+      service:
+        name: apache2
+        state: enabled
+        enabled: yes
+
+  handlers:
+    - name: Restart Apache2
+      service:
+        name: apache2
+        state: restarted

@@ -1,0 +1,13 @@
+[project]
+name = "mcp-ansible-agent"
+version = "0.1.0"
+description = "Experimental MCP v2 server and Ollama client for Ansible automation on Linux"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "mcp[cli]>=2.0.0",
+    "ollama>=0.4.0",
+]
+
+[project.scripts]
+ansible-agent = "client_ollama:main"
